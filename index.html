@@ -3,118 +3,262 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
   <title>That Franco</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
+    :root {
+      --bg-base: #020304;
+      --bg-top: #0a1016;
+      --bg-bottom: #010102;
+      --fg: #f5f7fb;
+      --muted: rgba(236, 242, 255, 0.74);
+      --bubble-stroke: rgba(255, 255, 255, 0.14);
+      --bubble-highlight: rgba(255, 255, 255, 0.26);
+      --bubble-shadow: rgba(116, 164, 255, 0.16);
+    }
+
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
     }
-    
+
     body {
       font-family: 'Space Grotesk', sans-serif;
-      color: #ffffff;
-      height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 15vh;
-      padding: 0 5vw;
+      color: var(--fg);
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: clamp(24px, 4vw, 56px);
       position: relative;
       overflow: hidden;
-      background: #111111;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(145, 198, 255, 0.1), transparent 30%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-base) 50%, var(--bg-bottom) 100%);
+      isolation: isolate;
     }
-    
-    /* Animated background */
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    body::before {
+      z-index: -3;
+      background:
+        radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.06), transparent 28%),
+        radial-gradient(circle at 50% 24%, rgba(170, 220, 255, 0.08), transparent 38%),
+        radial-gradient(circle at 83% 78%, rgba(154, 185, 255, 0.08), transparent 30%);
+    }
+
+    body::after {
+      z-index: -1;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.14) 0.7px, transparent 0.7px);
+      background-size: 4px 4px;
+      opacity: 0.05;
+      mix-blend-mode: screen;
+    }
+
     .bg-animation {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: -1;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -2;
+      pointer-events: none;
     }
-    
-    /* Content overlay to protect contrast */
+
     .content-wrapper {
       position: relative;
-      z-index: 1;
+      z-index: 2;
+      width: min(100%, 920px);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 15vh;
-      width: 100%;
+      gap: clamp(2.5rem, 7vh, 4.5rem);
+      text-align: center;
     }
-    
-    .logo {
-      max-width: 350px;
-      width: 100%;
-      height: auto;
-      filter: invert(1);
-    }
-    
-    .social-links {
+
+    .logo-shell {
+      position: relative;
+      width: min(88vw, 760px);
       display: flex;
       justify-content: center;
-      gap: 4rem;
     }
-    
+
+    .logo-shell::before {
+      content: "";
+      position: absolute;
+      inset: 18% 18% 24%;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, rgba(208, 232, 255, 0.18) 0%, rgba(160, 198, 255, 0.08) 36%, transparent 72%);
+      filter: blur(32px);
+      z-index: -1;
+    }
+
+    .logo {
+      width: min(88vw, 760px);
+      height: auto;
+      filter:
+        invert(1)
+        drop-shadow(0 0 20px rgba(255, 255, 255, 0.12))
+        drop-shadow(0 0 48px rgba(152, 203, 255, 0.08));
+      opacity: 0.96;
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: clamp(1.1rem, 2.4vw, 1.9rem);
+      padding: 0;
+    }
+
     .social-links a {
-      color: rgba(255, 255, 255, 0.8); /* Slightly transparent white */
-      font-size: 2.2rem;
-      transition: color 0.15s ease; /* Even faster transition */
+      position: relative;
+      width: 68px;
+      height: 68px;
+      display: grid;
+      place-items: center;
+      color: rgba(236, 242, 255, 0.76);
+      text-decoration: none;
+      font-size: 2rem;
+      line-height: 1;
+      border-radius: 999px;
+      background: transparent;
+      box-shadow: none;
+      transition:
+        transform 0.28s cubic-bezier(0.2, 1, 0.3, 1),
+        color 0.28s ease;
     }
-    
-    /* Ultra-minimal hover effect - just opacity change */
-    .social-links a:hover {
-      color: rgba(255, 255, 255, 1); /* Full white on hover */
+
+    .social-links a::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border-radius: inherit;
+      background:
+        radial-gradient(circle, rgba(196, 222, 255, 0.22) 0%, rgba(118, 153, 222, 0.12) 34%, rgba(18, 27, 42, 0.04) 60%, rgba(0, 0, 0, 0) 74%);
+      filter: blur(14px);
+      pointer-events: none;
+      opacity: 0.52;
+      transform: scale(0.9);
+      transition:
+        transform 0.28s cubic-bezier(0.2, 1, 0.3, 1),
+        opacity 0.28s ease,
+        filter 0.28s ease;
     }
-    
-    /* Media queries for responsiveness */
+
+    .social-links a i {
+      position: relative;
+      z-index: 1;
+      text-shadow: 0 0 14px rgba(168, 205, 255, 0.14);
+      transition: text-shadow 0.28s ease;
+    }
+
+    .social-links a:hover,
+    .social-links a:focus-visible {
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .social-links a:hover::before,
+    .social-links a:focus-visible::before {
+      opacity: 0.78;
+      transform: scale(1.05);
+      filter: blur(18px);
+    }
+
+    .social-links a:hover i,
+    .social-links a:focus-visible i {
+      text-shadow:
+        0 0 14px rgba(196, 223, 255, 0.26),
+        0 0 28px rgba(128, 170, 255, 0.14);
+    }
+
+    .social-links a:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 1px rgba(228, 238, 255, 0.26);
+    }
+
+    .social-links a:active {
+      transform: translateY(0);
+    }
+
     @media (max-width: 768px) {
-      .logo {
-        max-width: 280px;
+      body::after {
+        opacity: 0.035;
       }
-      
-      .social-links {
-        gap: 3rem;
-      }
-      
-      .social-links a {
-        font-size: 2rem;
-      }
-    }
-    
-    @media (max-width: 480px) {
-      body {
-        gap: 12vh;
-      }
-      
-      .logo {
-        max-width: 220px;
-      }
-      
-      .social-links {
+
+      .content-wrapper {
         gap: 2.5rem;
       }
-      
+
+      .logo {
+        width: min(92vw, 680px);
+      }
+
+      .social-links {
+        gap: 0.9rem;
+      }
+
       .social-links a {
+        width: 64px;
+        height: 64px;
         font-size: 1.8rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body::after {
+        background-size: 5px 5px;
+      }
+
+      .content-wrapper {
+        gap: 2.15rem;
+      }
+
+      .social-links {
+        gap: 0.75rem;
+      }
+
+      .social-links a {
+        width: 58px;
+        height: 58px;
+        font-size: 1.65rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .social-links a {
+        transition: none;
+      }
+
+      .social-links a:hover,
+      .social-links a:focus-visible,
+      .social-links a:active {
+        transform: none;
       }
     }
   </style>
 </head>
 <body>
   <canvas class="bg-animation"></canvas>
-  
+
   <div class="content-wrapper">
-    <img src="logo.png" alt="That Franco" class="logo">
-    
+    <div class="logo-shell">
+      <img src="logo.png" alt="That Franco" class="logo">
+    </div>
+
     <div class="social-links">
       <a href="https://open.spotify.com/artist/7g1wGpkV1xFxx6APTrp7bv" target="_blank" rel="noopener" aria-label="Spotify">
         <i class="fab fa-spotify"></i>
@@ -132,104 +276,259 @@
   </div>
 
   <script>
-    // Animated background based on pink/purple colors from your artwork
     document.addEventListener('DOMContentLoaded', function() {
       const canvas = document.querySelector('.bg-animation');
       const ctx = canvas.getContext('2d');
-      
-      // Set canvas size
-      function resizeCanvas() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
+      const buffer = document.createElement('canvas');
+      const bufferCtx = buffer.getContext('2d', { willReadFrequently: true });
+
+      if (!ctx || !bufferCtx) {
+        return;
       }
-      
+
+      const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let reducedMotion = reducedMotionQuery.matches;
+      let animationFrameId = null;
+      let causticImage = null;
+      const causticTimeScale = 0.00022;
+      const glowTimeScale = 0.00014;
+
+      const state = {
+        width: 0,
+        height: 0,
+        lowWidth: 0,
+        lowHeight: 0,
+        pixelRatio: Math.min(window.devicePixelRatio || 1, 2)
+      };
+
+      const glows = [
+        {
+          centerX: 0.24,
+          centerY: 0.28,
+          radius: 0.25,
+          swingX: 0.05,
+          swingY: 0.035,
+          speedX: 0.42,
+          speedY: 0.27,
+          color: 'rgba(208, 232, 255, 0.11)'
+        },
+        {
+          centerX: 0.72,
+          centerY: 0.34,
+          radius: 0.2,
+          swingX: 0.045,
+          swingY: 0.04,
+          speedX: 0.36,
+          speedY: 0.31,
+          color: 'rgba(175, 204, 255, 0.09)'
+        },
+        {
+          centerX: 0.5,
+          centerY: 0.72,
+          radius: 0.28,
+          swingX: 0.06,
+          swingY: 0.03,
+          speedX: 0.28,
+          speedY: 0.2,
+          color: 'rgba(255, 221, 243, 0.05)'
+        }
+      ];
+
+      function resizeCanvas() {
+        state.pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+        state.width = window.innerWidth;
+        state.height = window.innerHeight;
+
+        canvas.width = Math.floor(state.width * state.pixelRatio);
+        canvas.height = Math.floor(state.height * state.pixelRatio);
+        canvas.style.width = state.width + 'px';
+        canvas.style.height = state.height + 'px';
+
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.scale(state.pixelRatio, state.pixelRatio);
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+
+        state.lowWidth = Math.max(150, Math.min(340, Math.floor(state.width * 0.16)));
+        state.lowHeight = Math.max(96, Math.min(220, Math.floor(state.height * 0.16)));
+        buffer.width = state.lowWidth;
+        buffer.height = state.lowHeight;
+        causticImage = bufferCtx.createImageData(state.lowWidth, state.lowHeight);
+      }
+
       resizeCanvas();
       window.addEventListener('resize', resizeCanvas);
-      
-      // Colors from your "REALLY LOVE" artwork
-      const colors = [
-        {r: 255, g: 105, b: 180, a: 0.03}, // Hot pink
-        {r: 138, g: 43, b: 226, a: 0.03},  // Violet
-        {r: 75, g: 0, b: 130, a: 0.03},    // Indigo
-        {r: 255, g: 20, b: 147, a: 0.03}   // Deep pink
-      ];
-      
-      // Create gradient circles
-      const circles = [];
-      const circleCount = 8;
-      
-      for (let i = 0; i < circleCount; i++) {
-        const colorIndex = Math.floor(Math.random() * colors.length);
-        circles.push({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height,
-          radius: Math.random() * (canvas.width / 3) + 100,
-          vx: Math.random() * 0.2 - 0.1,
-          vy: Math.random() * 0.2 - 0.1,
-          color: colors[colorIndex]
-        });
-      }
-      
-      // Draw function
-      function draw() {
-        // Clear canvas with dark background
-        ctx.fillStyle = '#111111';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        
-        // Draw each circle
-        circles.forEach(circle => {
-          // Update position
-          circle.x += circle.vx;
-          circle.y += circle.vy;
-          
-          // Bounce off edges
-          if (circle.x < -circle.radius || circle.x > canvas.width + circle.radius) {
-            circle.vx = -circle.vx;
-          }
-          if (circle.y < -circle.radius || circle.y > canvas.height + circle.radius) {
-            circle.vy = -circle.vy;
-          }
-          
-          // Create gradient
-          const gradient = ctx.createRadialGradient(
-            circle.x, circle.y, 0,
-            circle.x, circle.y, circle.radius
-          );
-          
-          gradient.addColorStop(0, `rgba(${circle.color.r}, ${circle.color.g}, ${circle.color.b}, ${circle.color.a})`);
-          gradient.addColorStop(1, 'rgba(0, 0, 0, 0)');
-          
-          // Draw circle
-          ctx.fillStyle = gradient;
-          ctx.beginPath();
-          ctx.arc(circle.x, circle.y, circle.radius, 0, Math.PI * 2);
-          ctx.fill();
-        });
-        
-        // Add subtle noise texture for depth
-        addNoise(0.03);
-        
-        requestAnimationFrame(draw);
-      }
-      
-      // Add subtle noise for texture
-      function addNoise(alpha) {
-        const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-        const data = imageData.data;
-        
-        for (let i = 0; i < data.length; i += 4) {
-          const noise = Math.random() * 10 - 5;
-          
-          data[i] = Math.min(255, Math.max(0, data[i] + noise));
-          data[i+1] = Math.min(255, Math.max(0, data[i+1] + noise));
-          data[i+2] = Math.min(255, Math.max(0, data[i+2] + noise));
+
+      function handleReducedMotionChange(event) {
+        reducedMotion = event.matches;
+        if (animationFrameId) {
+          cancelAnimationFrame(animationFrameId);
+          animationFrameId = null;
         }
-        
-        ctx.putImageData(imageData, 0, 0);
+
+        if (reducedMotion) {
+          render(1200);
+          return;
+        }
+
+        animationFrameId = requestAnimationFrame(render);
       }
-      
-      // Start animation
-      draw();
+
+      if (typeof reducedMotionQuery.addEventListener === 'function') {
+        reducedMotionQuery.addEventListener('change', handleReducedMotionChange);
+      } else if (typeof reducedMotionQuery.addListener === 'function') {
+        reducedMotionQuery.addListener(handleReducedMotionChange);
+      }
+
+      function renderCaustics(time) {
+        const imageData = causticImage;
+        const data = imageData.data;
+        const t = time * causticTimeScale;
+        let index = 0;
+
+        for (let y = 0; y < state.lowHeight; y++) {
+          const ny = y / state.lowHeight;
+
+          for (let x = 0; x < state.lowWidth; x++) {
+            const nx = x / state.lowWidth;
+            const dx = nx - 0.5;
+            const dy = ny - 0.4;
+            const vignette = Math.max(0, 1 - Math.sqrt(dx * dx * 1.18 + dy * dy * 1.7));
+
+            const warpX =
+              nx +
+              Math.sin((ny * 7.4) + t * 2.1) * 0.08 +
+              Math.sin((nx * 4.9) - t * 1.6) * 0.04;
+            const warpY =
+              ny +
+              Math.cos((nx * 8.2) - t * 1.8) * 0.085 +
+              Math.sin((ny * 6.5) + t * 1.35) * 0.05;
+
+            const ridgeA =
+              Math.sin((warpX * 18.5) + t * 1.2 + Math.sin((warpY * 10.4) - t * 0.9));
+            const ridgeB =
+              Math.sin((warpY * 16.1) - t * 1.05 + Math.cos((warpX * 12.8) + t * 1.1));
+            const cross =
+              Math.sin(((warpX + warpY) * 13.3) - t * 1.3 + Math.cos((warpX - warpY) * 6.1));
+
+            const causticA = Math.pow(Math.max(0, 1 - Math.abs(ridgeA + ridgeB * 0.82) * 1.95), 6.2);
+            const causticB = Math.pow(Math.max(0, 1 - Math.abs(cross + ridgeA * 0.52) * 2.25), 6.9);
+            const shimmer = ((Math.sin((nx * 22) - t * 0.7) + Math.cos((ny * 17) + t * 1.05)) * 0.5 + 0.5) * 0.04;
+
+            const mist =
+              Math.max(
+                0,
+                1 -
+                  Math.sqrt(
+                    Math.pow(dx + Math.sin(t * 0.85) * 0.06, 2) * 1.8 +
+                    Math.pow(dy - Math.cos(t * 0.7) * 0.05, 2) * 7.4
+                  )
+              ) * 0.18;
+
+            const intensity = Math.min(
+              1,
+              (causticA * 0.8 + causticB * 0.55) * (0.28 + vignette * 0.95) + shimmer + mist
+            );
+            const accent = Math.max(0, Math.sin((nx * 5.6 + ny * 3.3) - t * 0.58)) * 0.12;
+
+            data[index++] = Math.min(255, 10 + intensity * 132 + accent * 24);
+            data[index++] = Math.min(255, 16 + intensity * 170 + accent * 10);
+            data[index++] = Math.min(255, 26 + intensity * 220 + accent * 32);
+            data[index++] = Math.min(255, (24 + intensity * 224) * (0.54 + vignette * 0.44));
+          }
+        }
+
+        bufferCtx.putImageData(imageData, 0, 0);
+      }
+
+      function paintGlowOrb(glow, time) {
+        const t = time * glowTimeScale;
+        const x = state.width * (glow.centerX + Math.sin(t * glow.speedX) * glow.swingX);
+        const y = state.height * (glow.centerY + Math.cos(t * glow.speedY) * glow.swingY);
+        const radius = Math.min(state.width, state.height) * glow.radius;
+        const gradient = ctx.createRadialGradient(x, y, 0, x, y, radius);
+
+        gradient.addColorStop(0, glow.color);
+        gradient.addColorStop(0.45, glow.color.replace(/0\.\d+\)/, '0.035)'));
+        gradient.addColorStop(1, 'rgba(0, 0, 0, 0)');
+
+        ctx.fillStyle = gradient;
+        ctx.beginPath();
+        ctx.arc(x, y, radius, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      function render(time) {
+        renderCaustics(reducedMotion ? 1200 : time);
+
+        ctx.clearRect(0, 0, state.width, state.height);
+
+        const background = ctx.createRadialGradient(
+          state.width * 0.5,
+          state.height * 0.22,
+          0,
+          state.width * 0.5,
+          state.height * 0.55,
+          Math.max(state.width, state.height) * 0.75
+        );
+
+        background.addColorStop(0, '#0d1218');
+        background.addColorStop(0.45, '#05070a');
+        background.addColorStop(1, '#010102');
+
+        ctx.fillStyle = background;
+        ctx.fillRect(0, 0, state.width, state.height);
+
+        glows.forEach(function(glow) {
+          paintGlowOrb(glow, reducedMotion ? 1200 : time);
+        });
+
+        ctx.globalCompositeOperation = 'screen';
+        ctx.globalAlpha = 0.88;
+        ctx.filter = 'blur(38px) saturate(132%)';
+        ctx.drawImage(buffer, 0, 0, state.width, state.height);
+
+        ctx.globalAlpha = 0.54;
+        ctx.filter = 'blur(12px)';
+        ctx.drawImage(buffer, 0, 0, state.width, state.height);
+
+        ctx.globalAlpha = 0.24;
+        ctx.filter = 'none';
+        ctx.drawImage(buffer, 0, 0, state.width, state.height);
+
+        const topSheen = ctx.createLinearGradient(0, 0, 0, state.height);
+        topSheen.addColorStop(0, 'rgba(255, 255, 255, 0.05)');
+        topSheen.addColorStop(0.35, 'rgba(160, 205, 255, 0.02)');
+        topSheen.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = topSheen;
+        ctx.fillRect(0, 0, state.width, state.height);
+
+        ctx.globalCompositeOperation = 'multiply';
+        const vignette = ctx.createRadialGradient(
+          state.width * 0.5,
+          state.height * 0.44,
+          Math.min(state.width, state.height) * 0.14,
+          state.width * 0.5,
+          state.height * 0.44,
+          Math.max(state.width, state.height) * 0.82
+        );
+        vignette.addColorStop(0, 'rgba(0, 0, 0, 0)');
+        vignette.addColorStop(0.7, 'rgba(2, 3, 4, 0.14)');
+        vignette.addColorStop(1, 'rgba(0, 0, 0, 0.74)');
+        ctx.fillStyle = vignette;
+        ctx.fillRect(0, 0, state.width, state.height);
+
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalAlpha = 1;
+        ctx.filter = 'none';
+
+        if (!reducedMotion) {
+          animationFrameId = requestAnimationFrame(render);
+        }
+      }
+
+      render(1200);
     });
   </script>
 </body>
