@@ -4,11 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark">
+  <meta name="description" content="Official links for That Franco, artist and electronic music producer.">
+  <meta name="theme-color" content="#020304">
+  <meta property="og:title" content="That Franco">
+  <meta property="og:description" content="Official links for That Franco, artist and electronic music producer.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.thatfranco.com/">
+  <meta property="og:image" content="https://www.thatfranco.com/logo.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="That Franco">
+  <meta name="twitter:description" content="Official links for That Franco, artist and electronic music producer.">
+  <meta name="twitter:image" content="https://www.thatfranco.com/logo.png">
   <title>That Franco</title>
+  <link rel="icon" href="logo.png" type="image/png">
+  <link rel="apple-touch-icon" href="logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
     :root {
       --bg-base: #020304;
@@ -16,9 +28,9 @@
       --bg-bottom: #010102;
       --fg: #f5f7fb;
       --muted: rgba(236, 242, 255, 0.74);
-      --bubble-stroke: rgba(255, 255, 255, 0.14);
-      --bubble-highlight: rgba(255, 255, 255, 0.26);
-      --bubble-shadow: rgba(116, 164, 255, 0.16);
+      --logo-size: min(88vw, 760px, 58vh);
+      --icon-size: 2.1rem;
+      --link-size: 68px;
     }
 
     * {
@@ -53,9 +65,9 @@
     body::before {
       z-index: -3;
       background:
-        radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.06), transparent 28%),
+        radial-gradient(circle at 18% 22%, rgba(206, 226, 255, 0.06), transparent 28%),
         radial-gradient(circle at 50% 24%, rgba(170, 220, 255, 0.08), transparent 38%),
-        radial-gradient(circle at 83% 78%, rgba(154, 185, 255, 0.08), transparent 30%);
+        radial-gradient(circle at 83% 78%, rgba(176, 192, 255, 0.06), transparent 30%);
     }
 
     body::after {
@@ -86,9 +98,28 @@
       text-align: center;
     }
 
+    .content-wrapper::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 6%;
+      right: 6%;
+      height: min(62vw, 500px);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 50% 48%, rgba(210, 232, 255, 0.12), rgba(158, 198, 255, 0.06) 24%, rgba(255, 255, 255, 0) 54%);
+      filter: blur(74px);
+      opacity: 0.42;
+      transform: translateY(-2%) scale(1.05);
+      transform-origin: center;
+      mix-blend-mode: screen;
+      pointer-events: none;
+      z-index: -1;
+    }
+
     .logo-shell {
       position: relative;
-      width: min(88vw, 760px);
+      width: var(--logo-size);
       display: flex;
       justify-content: center;
     }
@@ -99,13 +130,13 @@
       inset: 18% 18% 24%;
       border-radius: 50%;
       background:
-        radial-gradient(circle, rgba(208, 232, 255, 0.18) 0%, rgba(160, 198, 255, 0.08) 36%, transparent 72%);
-      filter: blur(32px);
+        radial-gradient(circle, rgba(213, 236, 255, 0.14) 0%, rgba(164, 203, 255, 0.07) 32%, transparent 72%);
+      filter: blur(34px);
       z-index: -1;
     }
 
     .logo {
-      width: min(88vw, 760px);
+      width: var(--logo-size);
       height: auto;
       filter:
         invert(1)
@@ -125,13 +156,12 @@
 
     .social-links a {
       position: relative;
-      width: 68px;
-      height: 68px;
+      width: var(--link-size);
+      height: var(--link-size);
       display: grid;
       place-items: center;
       color: rgba(236, 242, 255, 0.76);
       text-decoration: none;
-      font-size: 2rem;
       line-height: 1;
       border-radius: 999px;
       background: transparent;
@@ -158,11 +188,31 @@
         filter 0.28s ease;
     }
 
-    .social-links a i {
+    .social-links img {
       position: relative;
       z-index: 1;
-      text-shadow: 0 0 14px rgba(168, 205, 255, 0.14);
-      transition: text-shadow 0.28s ease;
+      display: block;
+      width: var(--icon-size);
+      height: var(--icon-size);
+      object-fit: contain;
+      opacity: 0.76;
+      transition:
+        opacity 0.28s ease,
+        transform 0.28s cubic-bezier(0.2, 1, 0.3, 1);
+    }
+
+    .social-links .icon-soundcloud {
+      width: calc(var(--icon-size) * 1.45);
+      height: calc(var(--icon-size) * 1.45);
+    }
+
+    .social-links .icon-bandcamp {
+      width: calc(var(--icon-size) * 1.04);
+    }
+
+    .social-links .icon-instagram {
+      width: calc(var(--icon-size) * 0.96);
+      height: calc(var(--icon-size) * 0.96);
     }
 
     .social-links a:hover,
@@ -178,11 +228,10 @@
       filter: blur(18px);
     }
 
-    .social-links a:hover i,
-    .social-links a:focus-visible i {
-      text-shadow:
-        0 0 14px rgba(196, 223, 255, 0.26),
-        0 0 28px rgba(128, 170, 255, 0.14);
+    .social-links a:hover img,
+    .social-links a:focus-visible img {
+      opacity: 0.96;
+      transform: scale(1.03);
     }
 
     .social-links a:focus-visible {
@@ -199,12 +248,20 @@
         opacity: 0.035;
       }
 
+      .content-wrapper::before {
+        left: 6%;
+        right: 6%;
+        height: min(70vw, 420px);
+        filter: blur(62px);
+        opacity: 0.46;
+      }
+
       .content-wrapper {
         gap: 2.5rem;
       }
 
       .logo {
-        width: min(92vw, 680px);
+        --logo-size: min(92vw, 680px, 56vh);
       }
 
       .social-links {
@@ -212,15 +269,22 @@
       }
 
       .social-links a {
-        width: 64px;
-        height: 64px;
-        font-size: 1.8rem;
+        --link-size: 64px;
+        --icon-size: 1.95rem;
       }
     }
 
     @media (max-width: 480px) {
       body::after {
         background-size: 5px 5px;
+      }
+
+      .content-wrapper::before {
+        left: 4%;
+        right: 4%;
+        height: min(76vw, 380px);
+        filter: blur(50px);
+        opacity: 0.48;
       }
 
       .content-wrapper {
@@ -232,9 +296,32 @@
       }
 
       .social-links a {
-        width: 58px;
-        height: 58px;
-        font-size: 1.65rem;
+        --link-size: 58px;
+        --icon-size: 1.8rem;
+      }
+    }
+
+    @media (max-height: 760px) {
+      body {
+        padding: clamp(16px, 3vh, 28px);
+      }
+
+      .content-wrapper {
+        gap: clamp(1.25rem, 4vh, 2rem);
+      }
+
+      .logo,
+      .logo-shell {
+        --logo-size: min(86vw, 620px, 52vh);
+      }
+
+      .social-links {
+        gap: clamp(0.9rem, 2vw, 1.35rem);
+      }
+
+      .social-links a {
+        --link-size: 56px;
+        --icon-size: 1.75rem;
       }
     }
 
@@ -261,16 +348,16 @@
 
     <div class="social-links">
       <a href="https://open.spotify.com/artist/7g1wGpkV1xFxx6APTrp7bv" target="_blank" rel="noopener" aria-label="Spotify">
-        <i class="fab fa-spotify"></i>
+        <img class="icon-spotify" src="assets/icons/spotify.svg" alt="" aria-hidden="true" decoding="async">
       </a>
       <a href="https://soundcloud.com/thatfranco" target="_blank" rel="noopener" aria-label="SoundCloud">
-        <i class="fab fa-soundcloud"></i>
+        <img class="icon-soundcloud" src="assets/icons/soundcloud.png" alt="" aria-hidden="true" decoding="async">
       </a>
       <a href="https://thatfranco.bandcamp.com" target="_blank" rel="noopener" aria-label="Bandcamp">
-        <i class="fab fa-bandcamp"></i>
+        <img class="icon-bandcamp" src="assets/icons/bandcamp.svg" alt="" aria-hidden="true" decoding="async">
       </a>
       <a href="https://instagram.com/thatfranco.music" target="_blank" rel="noopener" aria-label="Instagram">
-        <i class="fab fa-instagram"></i>
+        <img class="icon-instagram" src="assets/icons/instagram.svg" alt="" aria-hidden="true" decoding="async">
       </a>
     </div>
   </div>
@@ -290,7 +377,12 @@
       let reducedMotion = reducedMotionQuery.matches;
       let animationFrameId = null;
       let causticImage = null;
-      const causticTimeScale = 0.00022;
+      let cacheNx = new Float32Array(0);
+      let cacheNy = new Float32Array(0);
+      let cacheVignette = new Float32Array(0);
+      let lastRenderTime = 0;
+      const targetFrameDuration = 1000 / 24;
+      const causticTimeScale = 0.00018;
       const glowTimeScale = 0.00014;
 
       const state = {
@@ -298,7 +390,7 @@
         height: 0,
         lowWidth: 0,
         lowHeight: 0,
-        pixelRatio: Math.min(window.devicePixelRatio || 1, 2)
+        pixelRatio: Math.min(window.devicePixelRatio || 1, 1.5)
       };
 
       const glows = [
@@ -310,7 +402,7 @@
           swingY: 0.035,
           speedX: 0.42,
           speedY: 0.27,
-          color: 'rgba(208, 232, 255, 0.11)'
+          color: 'rgba(208, 232, 255, 0.13)'
         },
         {
           centerX: 0.72,
@@ -320,7 +412,7 @@
           swingY: 0.04,
           speedX: 0.36,
           speedY: 0.31,
-          color: 'rgba(175, 204, 255, 0.09)'
+          color: 'rgba(175, 204, 255, 0.105)'
         },
         {
           centerX: 0.5,
@@ -330,12 +422,12 @@
           swingY: 0.03,
           speedX: 0.28,
           speedY: 0.2,
-          color: 'rgba(255, 221, 243, 0.05)'
+          color: 'rgba(186, 205, 255, 0.065)'
         }
       ];
 
       function resizeCanvas() {
-        state.pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+        state.pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
         state.width = window.innerWidth;
         state.height = window.innerHeight;
 
@@ -349,15 +441,47 @@
         ctx.imageSmoothingEnabled = true;
         ctx.imageSmoothingQuality = 'high';
 
-        state.lowWidth = Math.max(150, Math.min(340, Math.floor(state.width * 0.16)));
-        state.lowHeight = Math.max(96, Math.min(220, Math.floor(state.height * 0.16)));
+        state.lowWidth = Math.max(120, Math.min(220, Math.floor(state.width * 0.1)));
+        state.lowHeight = Math.max(80, Math.min(150, Math.floor(state.height * 0.1)));
         buffer.width = state.lowWidth;
         buffer.height = state.lowHeight;
         causticImage = bufferCtx.createImageData(state.lowWidth, state.lowHeight);
+        cacheNx = new Float32Array(state.lowWidth * state.lowHeight);
+        cacheNy = new Float32Array(state.lowWidth * state.lowHeight);
+        cacheVignette = new Float32Array(state.lowWidth * state.lowHeight);
+
+        let index = 0;
+        for (let y = 0; y < state.lowHeight; y++) {
+          const ny = y / state.lowHeight;
+
+          for (let x = 0; x < state.lowWidth; x++) {
+            const nx = x / state.lowWidth;
+            const dx = nx - 0.5;
+            const dy = ny - 0.4;
+            const vignette = Math.max(0, 1 - Math.sqrt(dx * dx * 1.18 + dy * dy * 1.7));
+            cacheNx[index] = nx;
+            cacheNy[index] = ny;
+            cacheVignette[index] = vignette;
+            index++;
+          }
+        }
       }
 
       resizeCanvas();
       window.addEventListener('resize', resizeCanvas);
+
+      document.addEventListener('visibilitychange', function() {
+        if (document.hidden && animationFrameId) {
+          cancelAnimationFrame(animationFrameId);
+          animationFrameId = null;
+          return;
+        }
+
+        if (!document.hidden && !reducedMotion && !animationFrameId) {
+          lastRenderTime = 0;
+          animationFrameId = requestAnimationFrame(render);
+        }
+      });
 
       function handleReducedMotionChange(event) {
         reducedMotion = event.matches;
@@ -371,6 +495,7 @@
           return;
         }
 
+        lastRenderTime = 0;
         animationFrameId = requestAnimationFrame(render);
       }
 
@@ -385,56 +510,52 @@
         const data = imageData.data;
         const t = time * causticTimeScale;
         let index = 0;
+        let cacheIndex = 0;
 
         for (let y = 0; y < state.lowHeight; y++) {
-          const ny = y / state.lowHeight;
-
           for (let x = 0; x < state.lowWidth; x++) {
-            const nx = x / state.lowWidth;
-            const dx = nx - 0.5;
-            const dy = ny - 0.4;
-            const vignette = Math.max(0, 1 - Math.sqrt(dx * dx * 1.18 + dy * dy * 1.7));
+            const nx = cacheNx[cacheIndex];
+            const ny = cacheNy[cacheIndex];
+            const vignette = cacheVignette[cacheIndex];
+            cacheIndex++;
 
             const warpX =
               nx +
-              Math.sin((ny * 7.4) + t * 2.1) * 0.08 +
-              Math.sin((nx * 4.9) - t * 1.6) * 0.04;
+              Math.sin((ny * 7.1) + t * 1.7) * 0.075 +
+              Math.sin((nx * 4.4) - t * 1.2) * 0.035;
             const warpY =
               ny +
-              Math.cos((nx * 8.2) - t * 1.8) * 0.085 +
-              Math.sin((ny * 6.5) + t * 1.35) * 0.05;
+              Math.cos((nx * 7.7) - t * 1.35) * 0.08 +
+              Math.sin((ny * 6.1) + t * 1.05) * 0.045;
 
             const ridgeA =
-              Math.sin((warpX * 18.5) + t * 1.2 + Math.sin((warpY * 10.4) - t * 0.9));
+              Math.sin((warpX * 17.8) + t * 0.85 + Math.sin((warpY * 9.6) - t * 0.65));
             const ridgeB =
-              Math.sin((warpY * 16.1) - t * 1.05 + Math.cos((warpX * 12.8) + t * 1.1));
+              Math.sin((warpY * 15.4) - t * 0.8 + Math.cos((warpX * 11.5) + t * 0.82));
             const cross =
-              Math.sin(((warpX + warpY) * 13.3) - t * 1.3 + Math.cos((warpX - warpY) * 6.1));
+              Math.sin(((warpX + warpY) * 12.2) - t * 0.9 + Math.cos((warpX - warpY) * 5.5));
 
-            const causticA = Math.pow(Math.max(0, 1 - Math.abs(ridgeA + ridgeB * 0.82) * 1.95), 6.2);
-            const causticB = Math.pow(Math.max(0, 1 - Math.abs(cross + ridgeA * 0.52) * 2.25), 6.9);
-            const shimmer = ((Math.sin((nx * 22) - t * 0.7) + Math.cos((ny * 17) + t * 1.05)) * 0.5 + 0.5) * 0.04;
-
-            const mist =
-              Math.max(
-                0,
-                1 -
-                  Math.sqrt(
-                    Math.pow(dx + Math.sin(t * 0.85) * 0.06, 2) * 1.8 +
-                    Math.pow(dy - Math.cos(t * 0.7) * 0.05, 2) * 7.4
-                  )
-              ) * 0.18;
+            const causticA = Math.pow(Math.max(0, 1 - Math.abs(ridgeA + ridgeB * 0.82) * 1.85), 5.8);
+            const causticB = Math.pow(Math.max(0, 1 - Math.abs(cross + ridgeA * 0.5) * 2.15), 6.2);
+            const shimmer = ((Math.sin((nx * 18) - t * 0.42) + Math.cos((ny * 14) + t * 0.7)) * 0.5 + 0.5) * 0.025;
 
             const intensity = Math.min(
               1,
-              (causticA * 0.8 + causticB * 0.55) * (0.28 + vignette * 0.95) + shimmer + mist
+              (causticA * 0.78 + causticB * 0.5) * (0.28 + vignette * 0.95) + shimmer
             );
-            const accent = Math.max(0, Math.sin((nx * 5.6 + ny * 3.3) - t * 0.58)) * 0.12;
+            const accent = Math.max(0, Math.sin((nx * 5.2 + ny * 3.1) - t * 0.38)) * 0.08;
 
-            data[index++] = Math.min(255, 10 + intensity * 132 + accent * 24);
-            data[index++] = Math.min(255, 16 + intensity * 170 + accent * 10);
-            data[index++] = Math.min(255, 26 + intensity * 220 + accent * 32);
-            data[index++] = Math.min(255, (24 + intensity * 224) * (0.54 + vignette * 0.44));
+            const red = 10 + intensity * 132 + accent * 24;
+            const green = 16 + intensity * 170 + accent * 10;
+            const blue = 26 + intensity * 220 + accent * 32;
+            const alpha = Math.min(255, (22 + intensity * 220) * (0.54 + vignette * 0.44));
+
+            data[index] = Math.min(255, red);
+            data[index + 1] = Math.min(255, green);
+            data[index + 2] = Math.min(255, blue);
+            data[index + 3] = alpha;
+
+            index += 4;
           }
         }
 
@@ -459,6 +580,12 @@
       }
 
       function render(time) {
+        if (!reducedMotion && time - lastRenderTime < targetFrameDuration) {
+          animationFrameId = requestAnimationFrame(render);
+          return;
+        }
+
+        lastRenderTime = time;
         renderCaustics(reducedMotion ? 1200 : time);
 
         ctx.clearRect(0, 0, state.width, state.height);
@@ -484,15 +611,15 @@
         });
 
         ctx.globalCompositeOperation = 'screen';
-        ctx.globalAlpha = 0.88;
-        ctx.filter = 'blur(38px) saturate(132%)';
+        ctx.globalAlpha = 0.78;
+        ctx.filter = 'blur(26px) saturate(118%)';
         ctx.drawImage(buffer, 0, 0, state.width, state.height);
 
-        ctx.globalAlpha = 0.54;
-        ctx.filter = 'blur(12px)';
+        ctx.globalAlpha = 0.42;
+        ctx.filter = 'blur(8px)';
         ctx.drawImage(buffer, 0, 0, state.width, state.height);
 
-        ctx.globalAlpha = 0.24;
+        ctx.globalAlpha = 0.22;
         ctx.filter = 'none';
         ctx.drawImage(buffer, 0, 0, state.width, state.height);
 
@@ -528,7 +655,7 @@
         }
       }
 
-      render(1200);
+      render(performance.now());
     });
   </script>
 </body>
