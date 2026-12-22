@@ -1,671 +1,91 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="dark">
-  <meta name="description" content="Official links for That Franco, artist and electronic music producer.">
-  <meta name="theme-color" content="#020304">
-  <meta property="og:title" content="That Franco">
-  <meta property="og:description" content="Official links for That Franco, artist and electronic music producer.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://www.thatfranco.com/">
-  <meta property="og:image" content="https://www.thatfranco.com/logo.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="That Franco">
-  <meta name="twitter:description" content="Official links for That Franco, artist and electronic music producer.">
-  <meta name="twitter:image" content="https://www.thatfranco.com/logo.png">
-  <title>That Franco</title>
-  <link rel="icon" href="logo.png" type="image/png">
-  <link rel="apple-touch-icon" href="logo.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-base: #020304;
-      --bg-top: #0a1016;
-      --bg-bottom: #010102;
-      --fg: #f5f7fb;
-      --muted: rgba(236, 242, 255, 0.74);
-      --logo-size: min(88vw, 760px, 58vh);
-      --icon-size: 2.1rem;
-      --link-size: 68px;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: 'Space Grotesk', sans-serif;
-      color: var(--fg);
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: clamp(24px, 4vw, 56px);
-      position: relative;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 50% 18%, rgba(145, 198, 255, 0.1), transparent 30%),
-        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-base) 50%, var(--bg-bottom) 100%);
-      isolation: isolate;
-    }
-
-    body::before,
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-    }
-
-    body::before {
-      z-index: -3;
-      background:
-        radial-gradient(circle at 18% 22%, rgba(206, 226, 255, 0.06), transparent 28%),
-        radial-gradient(circle at 50% 24%, rgba(170, 220, 255, 0.08), transparent 38%),
-        radial-gradient(circle at 83% 78%, rgba(176, 192, 255, 0.06), transparent 30%);
-    }
-
-    body::after {
-      z-index: -1;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.14) 0.7px, transparent 0.7px);
-      background-size: 4px 4px;
-      opacity: 0.05;
-      mix-blend-mode: screen;
-    }
-
-    .bg-animation {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      z-index: -2;
-      pointer-events: none;
-    }
-
-    .content-wrapper {
-      position: relative;
-      z-index: 2;
-      width: min(100%, 920px);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: clamp(2.5rem, 7vh, 4.5rem);
-      text-align: center;
-    }
-
-    .content-wrapper::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 6%;
-      right: 6%;
-      height: min(62vw, 500px);
-      border-radius: 50%;
-      background:
-        radial-gradient(circle at 50% 48%, rgba(210, 232, 255, 0.12), rgba(158, 198, 255, 0.06) 24%, rgba(255, 255, 255, 0) 54%);
-      filter: blur(74px);
-      opacity: 0.42;
-      transform: translateY(-2%) scale(1.05);
-      transform-origin: center;
-      mix-blend-mode: screen;
-      pointer-events: none;
-      z-index: -1;
-    }
-
-    .logo-shell {
-      position: relative;
-      width: var(--logo-size);
-      display: flex;
-      justify-content: center;
-    }
-
-    .logo-shell::before {
-      content: "";
-      position: absolute;
-      inset: 18% 18% 24%;
-      border-radius: 50%;
-      background:
-        radial-gradient(circle, rgba(213, 236, 255, 0.14) 0%, rgba(164, 203, 255, 0.07) 32%, transparent 72%);
-      filter: blur(34px);
-      z-index: -1;
-    }
-
-    .logo {
-      width: var(--logo-size);
-      height: auto;
-      filter:
-        invert(1)
-        drop-shadow(0 0 20px rgba(255, 255, 255, 0.12))
-        drop-shadow(0 0 48px rgba(152, 203, 255, 0.08));
-      opacity: 0.96;
-    }
-
-    .social-links {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-      gap: clamp(1.1rem, 2.4vw, 1.9rem);
-      padding: 0;
-    }
-
-    .social-links a {
-      position: relative;
-      width: var(--link-size);
-      height: var(--link-size);
-      display: grid;
-      place-items: center;
-      color: rgba(236, 242, 255, 0.76);
-      text-decoration: none;
-      line-height: 1;
-      border-radius: 999px;
-      background: transparent;
-      box-shadow: none;
-      transition:
-        transform 0.28s cubic-bezier(0.2, 1, 0.3, 1),
-        color 0.28s ease;
-    }
-
-    .social-links a::before {
-      content: "";
-      position: absolute;
-      inset: 8px;
-      border-radius: inherit;
-      background:
-        radial-gradient(circle, rgba(196, 222, 255, 0.22) 0%, rgba(118, 153, 222, 0.12) 34%, rgba(18, 27, 42, 0.04) 60%, rgba(0, 0, 0, 0) 74%);
-      filter: blur(14px);
-      pointer-events: none;
-      opacity: 0.52;
-      transform: scale(0.9);
-      transition:
-        transform 0.28s cubic-bezier(0.2, 1, 0.3, 1),
-        opacity 0.28s ease,
-        filter 0.28s ease;
-    }
-
-    .social-links img {
-      position: relative;
-      z-index: 1;
-      display: block;
-      width: var(--icon-size);
-      height: var(--icon-size);
-      object-fit: contain;
-      opacity: 0.76;
-      transition:
-        opacity 0.28s ease,
-        transform 0.28s cubic-bezier(0.2, 1, 0.3, 1);
-    }
-
-    .social-links .icon-soundcloud {
-      width: calc(var(--icon-size) * 1.5);
-      height: calc(var(--icon-size) * 1.5);
-    }
-
-    .social-links .icon-bandcamp {
-      width: calc(var(--icon-size) * 1.29);
-      height: calc(var(--icon-size) * 1.29);
-    }
-
-    .social-links .icon-instagram {
-      width: calc(var(--icon-size) * 0.86);
-      height: calc(var(--icon-size) * 0.86);
-    }
-
-    .social-links .icon-email {
-      width: calc(var(--icon-size) * 0.93);
-      height: calc(var(--icon-size) * 0.93);
-    }
-
-    .social-links a:hover,
-    .social-links a:focus-visible {
-      color: #ffffff;
-      transform: translateY(-1px);
-    }
-
-    .social-links a:hover::before,
-    .social-links a:focus-visible::before {
-      opacity: 0.78;
-      transform: scale(1.05);
-      filter: blur(18px);
-    }
-
-    .social-links a:hover img,
-    .social-links a:focus-visible img {
-      opacity: 0.96;
-      transform: scale(1.03);
-    }
-
-    .social-links a:focus-visible {
-      outline: none;
-      box-shadow: 0 0 0 1px rgba(228, 238, 255, 0.26);
-    }
-
-    .social-links a:active {
-      transform: translateY(0);
-    }
-
-    @media (max-width: 768px) {
-      body::after {
-        opacity: 0.035;
-      }
-
-      .content-wrapper::before {
-        left: 6%;
-        right: 6%;
-        height: min(70vw, 420px);
-        filter: blur(62px);
-        opacity: 0.46;
-      }
-
-      .content-wrapper {
-        gap: 2.5rem;
-      }
-
-      .logo {
-        --logo-size: min(92vw, 680px, 56vh);
-      }
-
-      .social-links {
-        gap: 0.9rem;
-      }
-
-      .social-links a {
-        --link-size: 64px;
-        --icon-size: 1.95rem;
-      }
-    }
-
-    @media (max-width: 480px) {
-      body::after {
-        background-size: 5px 5px;
-      }
-
-      .content-wrapper::before {
-        left: 4%;
-        right: 4%;
-        height: min(76vw, 380px);
-        filter: blur(50px);
-        opacity: 0.48;
-      }
-
-      .content-wrapper {
-        gap: 2.15rem;
-      }
-
-      .social-links {
-        gap: 0.75rem;
-      }
-
-      .social-links a {
-        --link-size: 58px;
-        --icon-size: 1.8rem;
-      }
-    }
-
-    @media (max-height: 760px) {
-      body {
-        padding: clamp(16px, 3vh, 28px);
-      }
-
-      .content-wrapper {
-        gap: clamp(1.25rem, 4vh, 2rem);
-      }
-
-      .logo,
-      .logo-shell {
-        --logo-size: min(86vw, 620px, 52vh);
-      }
-
-      .social-links {
-        gap: clamp(0.9rem, 2vw, 1.35rem);
-      }
-
-      .social-links a {
-        --link-size: 56px;
-        --icon-size: 1.75rem;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .social-links a {
-        transition: none;
-      }
-
-      .social-links a:hover,
-      .social-links a:focus-visible,
-      .social-links a:active {
-        transform: none;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<title>That Franco</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="That Franco is a San Francisco producer and DJ making UK garage, house and French touch. Listen to TURBO 2, out now.">
+<meta name="theme-color" content="#7cc4ec">
+<link rel="canonical" href="https://www.thatfranco.com/">
+<meta property="og:title" content="That Franco">
+<meta property="og:description" content="That Franco is a San Francisco producer and DJ making UK garage, house and French touch. Listen to TURBO 2, out now.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.thatfranco.com/">
+<meta property="og:image" content="https://www.thatfranco.com/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The That Franco logo in navy on sky blue, casting long shadows.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+<script src="mask.js" defer></script>
+<script src="sun.js" defer></script>
 </head>
 <body>
-  <canvas class="bg-animation"></canvas>
+<a class="skip" href="#music">Skip to music</a>
 
-  <div class="content-wrapper">
-    <div class="logo-shell">
-      <img src="logo.png" alt="That Franco" class="logo">
-    </div>
-
-    <div class="social-links">
-      <a href="https://open.spotify.com/artist/7g1wGpkV1xFxx6APTrp7bv" target="_blank" rel="noopener" aria-label="Spotify">
-        <img class="icon-spotify" src="assets/icons/spotify.svg" alt="" aria-hidden="true" decoding="async">
-      </a>
-      <a href="https://soundcloud.com/thatfranco" target="_blank" rel="noopener" aria-label="SoundCloud">
-        <img class="icon-soundcloud" src="assets/icons/soundcloud.png" alt="" aria-hidden="true" decoding="async">
-      </a>
-      <a href="https://thatfranco.bandcamp.com" target="_blank" rel="noopener" aria-label="Bandcamp">
-        <img class="icon-bandcamp" src="assets/icons/bandcamp.svg" alt="" aria-hidden="true" decoding="async">
-      </a>
-      <a href="https://instagram.com/thatfrancomusic" target="_blank" rel="noopener" aria-label="Instagram">
-        <img class="icon-instagram" src="assets/icons/instagram.svg" alt="" aria-hidden="true" decoding="async">
-      </a>
-      <a href="mailto:hello@thatfranco.com" aria-label="Email hello@thatfranco.com">
-        <img class="icon-email" src="assets/icons/email.svg" alt="" aria-hidden="true" decoding="async">
-      </a>
-    </div>
+<header class="hero">
+  <canvas id="light" aria-hidden="true"></canvas>
+  <div class="bar">
+    <nav aria-label="Page">
+      <a href="#music">Music</a>
+      <a href="#about">About</a>
+      <a href="#bookings">Bookings</a>
+    </nav>
+    <ul class="icons" aria-label="That Franco elsewhere">
+      <li><a href="https://open.spotify.com/artist/7g1wGpkV1xFxx6APTrp7bv"><img src="img/icons/spotify.svg" alt="Spotify"></a></li>
+      <li><a href="https://music.apple.com/us/artist/that-franco/1454096243"><img src="img/icons/applemusic.svg" alt="Apple Music"></a></li>
+      <li><a href="https://soundcloud.com/thatfranco"><img src="img/icons/soundcloud.svg" alt="SoundCloud"></a></li>
+      <li><a href="https://instagram.com/thatfrancomusic"><img src="img/icons/instagram.svg" alt="Instagram"></a></li>
+      <li><a href="https://tiktok.com/@thatfranco"><img src="img/icons/tiktok.svg" alt="TikTok"></a></li>
+      <li><a href="https://www.youtube.com/@thatfranco"><img src="img/icons/youtube.svg" alt="YouTube"></a></li>
+      <li><a href="https://thatfranco.bandcamp.com"><img src="img/icons/bandcamp.svg" alt="Bandcamp"></a></li>
+    </ul>
   </div>
+  <h1><img id="logo" src="img/logo.webp" width="2400" height="1456" alt="That Franco"></h1>
+  <p class="now"><span>TURBO 2 out now</span> <a href="https://open.spotify.com/album/78jhgJjlM1kmkmp9SzCAPy">Listen</a></p>
+</header>
 
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      const canvas = document.querySelector('.bg-animation');
-      const ctx = canvas.getContext('2d');
-      const buffer = document.createElement('canvas');
-      const bufferCtx = buffer.getContext('2d', { willReadFrequently: true });
+<main>
+  <!-- One tile per release, roughly newest first, all linking to Spotify. The first is
+       3 by 3, so with 20 releases the wall closes evenly at 7 and 4 columns. -->
+  <ul id="music" class="wall" aria-label="Releases">
+    <li><a href="https://open.spotify.com/album/78jhgJjlM1kmkmp9SzCAPy"><img src="img/turbo2.webp" srcset="img/turbo2.webp 800w, img/turbo2-1000.webp 1000w, img/turbo2-1600.webp 1600w, img/turbo2-2400.webp 2400w" sizes="(max-width: 1000px) 75vw, 43vw" width="800" height="800" alt=""><span><b>TURBO 2</b> with Tripleset, 2026</span></a></li>
+    <li><a href="https://open.spotify.com/album/2z88bWrvnFpBIYhiszCOm4"><img loading="lazy" src="img/streets.webp" srcset="img/streets-480.webp 480w, img/streets.webp 800w, img/streets-1600.webp 1600w" sizes="(max-width: 1000px) 25vw, 15vw" width="800" height="800" alt=""><span><b>We Run The Streets</b> with Tripleset, 2026</span></a></li>
+    <li><a href="https://open.spotify.com/album/6ObXALRks7eET0pVrUr3n5"><img loading="lazy" src="img/seethisthru.webp" srcset="img/seethisthru-480.webp 480w, img/seethisthru.webp 800w, img/seethisthru-1600.webp 1600w" sizes="(max-width: 1000px) 25vw, 15vw" width="800" height="800" alt=""><span><b>SEETHISTHRU</b> 2026</span></a></li>
+    <li><a href="https://open.spotify.com/album/11xk1a3nYf1tQk6L8IZQqr"><img loading="lazy" src="img/vente.webp" srcset="img/vente-480.webp 480w, img/vente.webp 800w, img/vente-1600.webp 1600w" sizes="(max-width: 1000px) 25vw, 15vw" width="800" height="800" alt=""><span><b>VENTE</b> with trillbot, 2026</span></a></li>
+    <li><a href="https://open.spotify.com/album/5nrzrb4HZBk9ZOnI55ere1"><img loading="lazy" src="img/only1.webp" srcset="img/only1-480.webp 480w, img/only1.webp 800w, img/only1-1600.webp 1600w" sizes="(max-width: 1000px) 25vw, 15vw" width="800" height="800" alt=""><span><b>Only1</b> with Tripleset, 2026</span></a></li>
+    <li><a href="https://open.spotify.com/album/64KN2Nf2UWkSwxvYrDniXc"><img loading="lazy" src="img/wastingtime.webp" srcset="img/wastingtime-480.webp 480w, img/wastingtime.webp 800w, img/wastingtime-1600.webp 1600w" sizes="(max-width: 1000px) 25vw, 15vw" width="800" height="800" alt=""><span><b>WASTINGTIME</b> 2026</span></a></li>
+    <li><a href="https://open.spotify.com/album/2FeWQKBnsphp5N5xyCuBXZ"><img loading="lazy" src="img/goeslike.webp" srcset="img/goeslike-480.webp 480w, img/goeslike.webp 800w, img/goeslike-1600.webp 1600w" sizes="(max-width: 1000px) 25vw, 15vw" width="800" height="800" alt=""><span><b>Goes Like</b> with From Dave, 2026</span></a></li>
+    <li><a href="https://open.spotify.com/album/13PjzqgyzuTwmYyQSO6qgN"><img loading="lazy" src="img/turbo-remixes.webp" srcset="img/turbo-remixes-480.webp 480w, img/turbo-remixes.webp 800w, img/turbo-remixes-1600.webp 1600w" sizes="(max-width: 1000px) 25vw, 15vw" width="800" height="800" alt=""><span><b>TURBO (The Remixes)</b> with Tripleset, 2026</span></a></li>
+    <li><a href="https://open.spotify.com/album/4xE1q0l2X3EZfJrs0YTZar"><img loading="lazy" src="img/overdrive.webp" srcset="img/overdrive-480.webp 480w, img/overdrive.webp 800w, img/overdrive-1600.webp 1600w" sizes="(max-width: 1000px) 25vw, 15vw" width="800" height="800" alt=""><span><b>Overdrive</b> with From Dave, 2025</span></a></li>
+    <li><a href="https://open.spotify.com/album/7tmBjNJVsWvunUe3ZWgw88"><img loading="lazy" src="img/turbo.webp" srcset="img/turbo-480.webp 480w, img/turbo.webp 800w, img/turbo-1600.webp 1600w" sizes="(max-width: 1000px) 25vw, 15vw" width="800" height="800" alt=""><span><b>TURBO</b> with Tripleset, 2025</span></a></li>
+    <li><a href="https://open.spotify.com/album/35gmKG58FgqeEzlo7tOjR7"><img loading="lazy" src="img/feelthis.webp" srcset="img/feelthis-480.webp 480w, img/feelthis.webp 800w, img/feelthis-1600.webp 1600w" sizes="(max-width: 1000px) 25vw, 15vw" width="800" height="800" alt=""><span><b>FEEL THIS</b> with Tripleset, 2025</span></a></li>
+    <li><a href="https://open.spotify.com/album/3GWRpOLx73kEeN6hM5MDye"><img loading="lazy" src="img/luvgroove.webp" srcset="img/luvgroove-480.webp 480w, img/luvgroove.webp 800w, img/luvgroove-1600.webp 1600w" sizes="(max-width: 1000px) 25vw, 15vw" width="800" height="800" alt=""><span><b>LUV GROOVE</b> with Tripleset, 2025</span></a></li>
+    <li><a href="https://open.spotify.com/album/6b5Ynd6ZyyLHI6JmXIzYdL"><img loading="lazy" src="img/partywarp.webp" srcset="img/partywarp-480.webp 480w, img/partywarp.webp 800w, img/partywarp-1600.webp 1600w" sizes="(max-width: 1000px) 25vw, 15vw" width="800" height="800" alt=""><span><b>PARTYWARP</b> 2025</span></a></li>
+    <li><a href="https://open.spotify.com/album/6GuYGHJRhqMmYgQoxW2BZ3"><img loading="lazy" src="img/valencia.webp" srcset="img/valencia-480.webp 480w, img/valencia.webp 800w, img/valencia-1600.webp 1600w" sizes="(max-width: 1000px) 25vw, 15vw" width="800" height="800" alt=""><span><b>Valencia</b> 2025</span></a></li>
+    <li><a href="https://open.spotify.com/album/1Gxap50tv13sDHH1yldkQl"><img loading="lazy" src="img/airchords.webp" srcset="img/airchords-480.webp 480w, img/airchords.webp 800w, img/airchords-1600.webp 1600w" sizes="(max-width: 1000px) 25vw, 15vw" width="800" height="800" alt=""><span><b>AIRCHORDS</b> 2024</span></a></li>
+    <li><a href="https://open.spotify.com/album/4mXB0gPOzHYSY9KJJbpj77"><img loading="lazy" src="img/reallylove.webp" srcset="img/reallylove-480.webp 480w, img/reallylove.webp 800w, img/reallylove-1600.webp 1600w" sizes="(max-width: 1000px) 25vw, 15vw" width="800" height="800" alt=""><span><b>REALLYLOVE</b> 2024</span></a></li>
+    <li><a href="https://open.spotify.com/album/5p1Lsj63ntdmhmAAQe4AgA"><img loading="lazy" src="img/knowubetter.webp" srcset="img/knowubetter-480.webp 480w, img/knowubetter.webp 800w, img/knowubetter-1600.webp 1600w" sizes="(max-width: 1000px) 25vw, 15vw" width="800" height="800" alt=""><span><b>KNOWUBETTER</b> 2024</span></a></li>
+    <li><a href="https://open.spotify.com/album/5W4yvnLmQMqws5KHqKrtkF"><img loading="lazy" src="img/letugo.webp" srcset="img/letugo-480.webp 480w, img/letugo.webp 800w, img/letugo-1600.webp 1600w" sizes="(max-width: 1000px) 25vw, 15vw" width="800" height="800" alt=""><span><b>Let U Go</b> 2023</span></a></li>
+    <li><a href="https://open.spotify.com/album/5ouhxVzsl0ew7uvk8m21GF"><img loading="lazy" src="img/discocomputer.webp" srcset="img/discocomputer-480.webp 480w, img/discocomputer.webp 800w, img/discocomputer-1600.webp 1600w" sizes="(max-width: 1000px) 25vw, 15vw" width="800" height="800" alt=""><span><b>Disco Computer</b> 2023</span></a></li>
+    <li><a href="https://open.spotify.com/album/08TV8DlfJdkm3CTQfKT9u9"><img loading="lazy" src="img/anticipate.webp" srcset="img/anticipate-480.webp 480w, img/anticipate.webp 800w, img/anticipate-1600.webp 1600w" sizes="(max-width: 1000px) 25vw, 15vw" width="800" height="800" alt=""><span><b>Anticipate</b> 2023</span></a></li>
+  </ul>
 
-      if (!ctx || !bufferCtx) {
-        return;
-      }
+  <section id="about">
+    <img loading="lazy" src="img/headphones.webp" srcset="img/headphones-1200.webp 1200w, img/headphones.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" width="1800" height="2250" alt="That Franco holding a pair of headphones to both ears under a clear blue sky, in a white Oasis T-shirt.">
+    <div>
+      <p>That Franco aka Matias Franco is a San Francisco-based producer and DJ bringing a soulful, high-energy take on dance music inspired by UK garage, house, and French touch.</p>
+      <p>A drummer before he was a producer, Franco traces his love of dance music back to hearing French house hits late at night on the radio, chasing that same sense of wonder and euphoria in his own music today.</p>
+      <p>Franco has shared bills with artists including MPH, Barry Can&rsquo;t Swim, Daniel Allan, Angrybaby, Arlo, Vandelux, wes mills, Faster Horses, ATRIP, and Collect 200.</p>
+    </div>
+  </section>
+</main>
 
-      const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-      let reducedMotion = reducedMotionQuery.matches;
-      let animationFrameId = null;
-      let causticImage = null;
-      let cacheNx = new Float32Array(0);
-      let cacheNy = new Float32Array(0);
-      let cacheVignette = new Float32Array(0);
-      let lastRenderTime = 0;
-      const targetFrameDuration = 1000 / 24;
-      const causticTimeScale = 0.00018;
-      const glowTimeScale = 0.00014;
-
-      const state = {
-        width: 0,
-        height: 0,
-        lowWidth: 0,
-        lowHeight: 0,
-        pixelRatio: Math.min(window.devicePixelRatio || 1, 1.5)
-      };
-
-      const glows = [
-        {
-          centerX: 0.24,
-          centerY: 0.28,
-          radius: 0.25,
-          swingX: 0.05,
-          swingY: 0.035,
-          speedX: 0.42,
-          speedY: 0.27,
-          color: 'rgba(208, 232, 255, 0.13)'
-        },
-        {
-          centerX: 0.72,
-          centerY: 0.34,
-          radius: 0.2,
-          swingX: 0.045,
-          swingY: 0.04,
-          speedX: 0.36,
-          speedY: 0.31,
-          color: 'rgba(175, 204, 255, 0.105)'
-        },
-        {
-          centerX: 0.5,
-          centerY: 0.72,
-          radius: 0.28,
-          swingX: 0.06,
-          swingY: 0.03,
-          speedX: 0.28,
-          speedY: 0.2,
-          color: 'rgba(186, 205, 255, 0.065)'
-        }
-      ];
-
-      function resizeCanvas() {
-        state.pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
-        state.width = window.innerWidth;
-        state.height = window.innerHeight;
-
-        canvas.width = Math.floor(state.width * state.pixelRatio);
-        canvas.height = Math.floor(state.height * state.pixelRatio);
-        canvas.style.width = state.width + 'px';
-        canvas.style.height = state.height + 'px';
-
-        ctx.setTransform(1, 0, 0, 1, 0, 0);
-        ctx.scale(state.pixelRatio, state.pixelRatio);
-        ctx.imageSmoothingEnabled = true;
-        ctx.imageSmoothingQuality = 'high';
-
-        state.lowWidth = Math.max(120, Math.min(220, Math.floor(state.width * 0.1)));
-        state.lowHeight = Math.max(80, Math.min(150, Math.floor(state.height * 0.1)));
-        buffer.width = state.lowWidth;
-        buffer.height = state.lowHeight;
-        causticImage = bufferCtx.createImageData(state.lowWidth, state.lowHeight);
-        cacheNx = new Float32Array(state.lowWidth * state.lowHeight);
-        cacheNy = new Float32Array(state.lowWidth * state.lowHeight);
-        cacheVignette = new Float32Array(state.lowWidth * state.lowHeight);
-
-        let index = 0;
-        for (let y = 0; y < state.lowHeight; y++) {
-          const ny = y / state.lowHeight;
-
-          for (let x = 0; x < state.lowWidth; x++) {
-            const nx = x / state.lowWidth;
-            const dx = nx - 0.5;
-            const dy = ny - 0.4;
-            const vignette = Math.max(0, 1 - Math.sqrt(dx * dx * 1.18 + dy * dy * 1.7));
-            cacheNx[index] = nx;
-            cacheNy[index] = ny;
-            cacheVignette[index] = vignette;
-            index++;
-          }
-        }
-      }
-
-      resizeCanvas();
-      window.addEventListener('resize', resizeCanvas);
-
-      document.addEventListener('visibilitychange', function() {
-        if (document.hidden && animationFrameId) {
-          cancelAnimationFrame(animationFrameId);
-          animationFrameId = null;
-          return;
-        }
-
-        if (!document.hidden && !reducedMotion && !animationFrameId) {
-          lastRenderTime = 0;
-          animationFrameId = requestAnimationFrame(render);
-        }
-      });
-
-      function handleReducedMotionChange(event) {
-        reducedMotion = event.matches;
-        if (animationFrameId) {
-          cancelAnimationFrame(animationFrameId);
-          animationFrameId = null;
-        }
-
-        if (reducedMotion) {
-          render(1200);
-          return;
-        }
-
-        lastRenderTime = 0;
-        animationFrameId = requestAnimationFrame(render);
-      }
-
-      if (typeof reducedMotionQuery.addEventListener === 'function') {
-        reducedMotionQuery.addEventListener('change', handleReducedMotionChange);
-      } else if (typeof reducedMotionQuery.addListener === 'function') {
-        reducedMotionQuery.addListener(handleReducedMotionChange);
-      }
-
-      function renderCaustics(time) {
-        const imageData = causticImage;
-        const data = imageData.data;
-        const t = time * causticTimeScale;
-        let index = 0;
-        let cacheIndex = 0;
-
-        for (let y = 0; y < state.lowHeight; y++) {
-          for (let x = 0; x < state.lowWidth; x++) {
-            const nx = cacheNx[cacheIndex];
-            const ny = cacheNy[cacheIndex];
-            const vignette = cacheVignette[cacheIndex];
-            cacheIndex++;
-
-            const warpX =
-              nx +
-              Math.sin((ny * 7.1) + t * 1.7) * 0.075 +
-              Math.sin((nx * 4.4) - t * 1.2) * 0.035;
-            const warpY =
-              ny +
-              Math.cos((nx * 7.7) - t * 1.35) * 0.08 +
-              Math.sin((ny * 6.1) + t * 1.05) * 0.045;
-
-            const ridgeA =
-              Math.sin((warpX * 17.8) + t * 0.85 + Math.sin((warpY * 9.6) - t * 0.65));
-            const ridgeB =
-              Math.sin((warpY * 15.4) - t * 0.8 + Math.cos((warpX * 11.5) + t * 0.82));
-            const cross =
-              Math.sin(((warpX + warpY) * 12.2) - t * 0.9 + Math.cos((warpX - warpY) * 5.5));
-
-            const causticA = Math.pow(Math.max(0, 1 - Math.abs(ridgeA + ridgeB * 0.82) * 1.85), 5.8);
-            const causticB = Math.pow(Math.max(0, 1 - Math.abs(cross + ridgeA * 0.5) * 2.15), 6.2);
-            const shimmer = ((Math.sin((nx * 18) - t * 0.42) + Math.cos((ny * 14) + t * 0.7)) * 0.5 + 0.5) * 0.025;
-
-            const intensity = Math.min(
-              1,
-              (causticA * 0.78 + causticB * 0.5) * (0.28 + vignette * 0.95) + shimmer
-            );
-            const accent = Math.max(0, Math.sin((nx * 5.2 + ny * 3.1) - t * 0.38)) * 0.08;
-
-            const red = 10 + intensity * 132 + accent * 24;
-            const green = 16 + intensity * 170 + accent * 10;
-            const blue = 26 + intensity * 220 + accent * 32;
-            const alpha = Math.min(255, (22 + intensity * 220) * (0.54 + vignette * 0.44));
-
-            data[index] = Math.min(255, red);
-            data[index + 1] = Math.min(255, green);
-            data[index + 2] = Math.min(255, blue);
-            data[index + 3] = alpha;
-
-            index += 4;
-          }
-        }
-
-        bufferCtx.putImageData(imageData, 0, 0);
-      }
-
-      function paintGlowOrb(glow, time) {
-        const t = time * glowTimeScale;
-        const x = state.width * (glow.centerX + Math.sin(t * glow.speedX) * glow.swingX);
-        const y = state.height * (glow.centerY + Math.cos(t * glow.speedY) * glow.swingY);
-        const radius = Math.min(state.width, state.height) * glow.radius;
-        const gradient = ctx.createRadialGradient(x, y, 0, x, y, radius);
-
-        gradient.addColorStop(0, glow.color);
-        gradient.addColorStop(0.45, glow.color.replace(/0\.\d+\)/, '0.035)'));
-        gradient.addColorStop(1, 'rgba(0, 0, 0, 0)');
-
-        ctx.fillStyle = gradient;
-        ctx.beginPath();
-        ctx.arc(x, y, radius, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      function render(time) {
-        if (!reducedMotion && time - lastRenderTime < targetFrameDuration) {
-          animationFrameId = requestAnimationFrame(render);
-          return;
-        }
-
-        lastRenderTime = time;
-        renderCaustics(reducedMotion ? 1200 : time);
-
-        ctx.clearRect(0, 0, state.width, state.height);
-
-        const background = ctx.createRadialGradient(
-          state.width * 0.5,
-          state.height * 0.22,
-          0,
-          state.width * 0.5,
-          state.height * 0.55,
-          Math.max(state.width, state.height) * 0.75
-        );
-
-        background.addColorStop(0, '#0d1218');
-        background.addColorStop(0.45, '#05070a');
-        background.addColorStop(1, '#010102');
-
-        ctx.fillStyle = background;
-        ctx.fillRect(0, 0, state.width, state.height);
-
-        glows.forEach(function(glow) {
-          paintGlowOrb(glow, reducedMotion ? 1200 : time);
-        });
-
-        ctx.globalCompositeOperation = 'screen';
-        ctx.globalAlpha = 0.78;
-        ctx.filter = 'blur(26px) saturate(118%)';
-        ctx.drawImage(buffer, 0, 0, state.width, state.height);
-
-        ctx.globalAlpha = 0.42;
-        ctx.filter = 'blur(8px)';
-        ctx.drawImage(buffer, 0, 0, state.width, state.height);
-
-        ctx.globalAlpha = 0.22;
-        ctx.filter = 'none';
-        ctx.drawImage(buffer, 0, 0, state.width, state.height);
-
-        const topSheen = ctx.createLinearGradient(0, 0, 0, state.height);
-        topSheen.addColorStop(0, 'rgba(255, 255, 255, 0.05)');
-        topSheen.addColorStop(0.35, 'rgba(160, 205, 255, 0.02)');
-        topSheen.addColorStop(1, 'rgba(0, 0, 0, 0)');
-        ctx.globalAlpha = 1;
-        ctx.fillStyle = topSheen;
-        ctx.fillRect(0, 0, state.width, state.height);
-
-        ctx.globalCompositeOperation = 'multiply';
-        const vignette = ctx.createRadialGradient(
-          state.width * 0.5,
-          state.height * 0.44,
-          Math.min(state.width, state.height) * 0.14,
-          state.width * 0.5,
-          state.height * 0.44,
-          Math.max(state.width, state.height) * 0.82
-        );
-        vignette.addColorStop(0, 'rgba(0, 0, 0, 0)');
-        vignette.addColorStop(0.7, 'rgba(2, 3, 4, 0.14)');
-        vignette.addColorStop(1, 'rgba(0, 0, 0, 0.74)');
-        ctx.fillStyle = vignette;
-        ctx.fillRect(0, 0, state.width, state.height);
-
-        ctx.globalCompositeOperation = 'source-over';
-        ctx.globalAlpha = 1;
-        ctx.filter = 'none';
-
-        if (!reducedMotion) {
-          animationFrameId = requestAnimationFrame(render);
-        }
-      }
-
-      render(performance.now());
-    });
-  </script>
+<footer id="bookings">
+  <p>For bookings, write to<br><a href="mailto:hello@thatfranco.com">hello@thatfranco.com</a></p>
+  <img src="img/logo.webp" width="2400" height="1456" alt="" loading="lazy">
+</footer>
 </body>
 </html>
